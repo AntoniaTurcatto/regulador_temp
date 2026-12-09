@@ -31,8 +31,7 @@ int tempAjuste = 30;
 
 unsigned long ultimaLeitura = 0;
 
-void setup() {
-    Serial.begin(9600);
+void setup() {    
     ntc.begin();
 
     btnMais.begin();
@@ -43,25 +42,23 @@ void setup() {
     pinMode(LED_AMARELO, OUTPUT);
     pinMode(LED_VERMELHO, OUTPUT);
     pinMode(LED_TEMP_CONFIGURADA, OUTPUT);
+
+    display.setValue(tempAjuste / 10);
 }
 
 void lerBotoes() {
     if (btnMais.foiPressionado() && tempAjuste + PASSO <= TEMP_MAX) {
-        tempAjuste += PASSO;
-        Serial.println("btn mais pressionado");
+        ajustaTemp(tempAjuste + PASSO);
     }
 
     if (btnMenos.foiPressionado() && tempAjuste - PASSO >= TEMP_MIN) {
-        tempAjuste -= PASSO;
-        Serial.println("btn menos pressionado");
+        ajustaTemp(tempAjuste - PASSO);        
     }
 
     if (btnOk.foiPressionado()) {
-        tempConfigurada = tempAjuste;
-        Serial.println("btn ok pressionado");
-        digitalWrite(LED_TEMP_CONFIGURADA, HIGH);
-    } else digitalWrite(LED_TEMP_CONFIGURADA, LOW);
-    //digitalWrite(LED_TEMP_CONFIGURADA, (tempConfigurada == tempAjuste ? HIGH : LOW));
+        tempConfigurada = tempAjuste;        
+    }
+    digitalWrite(LED_TEMP_CONFIGURADA, tempConfigurada == tempAjuste ? HIGH : LOW);
 }
 
 uint8_t verificarCondicao(float temp) {
@@ -79,7 +76,7 @@ void atualizarLeds(uint8_t condicao) {
 void ajustaTemp(int t)
 {
     tempAjuste = t;
-    display.setValue(tempAjuste);
+    display.setValue(tempAjuste / 10);
 }
 
 void loop() {
