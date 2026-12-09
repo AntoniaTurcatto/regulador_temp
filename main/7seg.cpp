@@ -15,7 +15,7 @@ const byte tabelaDecod[10] = {
 
 const byte SEG_ERRO = 0b01000000;    
 
-Display7seg::Display7seg(uint8_t pinos[])
+Display7seg::Display7seg(const uint8_t pinos[])
 {
   int i = 0;
   for(; i < 7; i++)
