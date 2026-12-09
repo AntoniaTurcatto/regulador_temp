@@ -12,7 +12,7 @@ void Botao::begin()
 
 bool Botao::foiPressionado()
 {
-    bool leitura = digitalRead(_pino);
+    bool leitura = digitalRead(_pino) == LOW;
 
     if (leitura != _ultimaLeitura)
     {
