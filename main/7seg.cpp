@@ -18,7 +18,7 @@ const byte SEG_ERRO = 0b01000000;
 Display7seg::Display7seg(uint8_t pinos[])
 {
   int i = 0;
-  for(; i < 6; i++)
+  for(; i < 7; i++)
   {
     _pinos[i] = pinos[i];
     pinMode(_pinos[i], OUTPUT);
