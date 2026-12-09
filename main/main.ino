@@ -84,10 +84,7 @@ void loop() {
 
     if (millis() - ultimaLeitura >= 1000) {
         ultimaLeitura = millis();
-
         float celsius = ntc.getCelsius();
-        Serial.println(celsius);
-
         atualizarLeds(verificarCondicao(celsius));
     }
 }
