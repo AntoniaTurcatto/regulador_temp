@@ -3,16 +3,11 @@
 #define TEMPO_DEBOUNCE 50
 
 Botao::Botao(uint8_t pino)
-    : _pino(pino), _estado(HIGH), _ultimaLeitura(HIGH), _tempoMudanca(0) {}
-
-void Botao::begin()
-{
-    pinMode(_pino, INPUT_PULLUP);
-}
+    : _pino(pino), _estado(false), _ultimaLeitura(false), _tempoMudanca(0) {}
 
 bool Botao::foiPressionado()
 {
-    bool leitura = digitalRead(_pino) == LOW;
+    bool leitura = digitalRead(_pino) == LOW;   // true = pressionado
 
     if (leitura != _ultimaLeitura)
     {
@@ -23,7 +18,7 @@ bool Botao::foiPressionado()
     if ((millis() - _tempoMudanca) > TEMPO_DEBOUNCE && leitura != _estado)
     {
         _estado = leitura;
-        if (_estado == LOW) return true;
+        if (_estado) return true;   // só na borda de descida (apertou)
     }
     return false;
 }
