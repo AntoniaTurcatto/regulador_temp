@@ -5,6 +5,12 @@
 Botao::Botao(uint8_t pino)
     : _pino(pino), _estado(false), _ultimaLeitura(false), _tempoMudanca(0) {}
 
+
+void Botao::begin()
+{
+    pinMode(_pino, INPUT_PULLUP);
+}
+
 bool Botao::foiPressionado()
 {
     bool leitura = digitalRead(_pino) == LOW;   // true = pressionado
