@@ -3,7 +3,7 @@
 
 class Display7seg {
 public:
-    Display7seg(uint8_t pinos[]); 
+    Display7seg(const uint8_t pinos[]); 
     void setValue(unsigned int value);
 private:
     uint8_t _pinos[7];
