@@ -4,9 +4,9 @@
 
 NtcSensor ntc(A0, 10000.0, 10000.0, 298.15, 3950.0, 1023);
 
-Botao btnMais(0);
-Botao btnMenos(1);
-Botao btnOk(2);
+Botao btnMais(A1);
+Botao btnMenos(A2);
+Botao btnOk(A3);
 
 const uint8_t portas_display7seg[] = {3,4,5,6,7,8,9};
 Display7seg display(portas_display7seg);
@@ -32,6 +32,7 @@ int tempAjuste = 30;
 unsigned long ultimaLeitura = 0;
 
 void setup() {    
+    Serial.begin(9600);
     ntc.begin();
 
     btnMais.begin();
@@ -56,7 +57,9 @@ void lerBotoes() {
     }
 
     if (btnOk.foiPressionado()) {
-        tempConfigurada = tempAjuste;        
+        tempConfigurada = tempAjuste; 
+        Serial.println("ok");
+
     }
     digitalWrite(LED_TEMP_CONFIGURADA, tempConfigurada == tempAjuste ? HIGH : LOW);
 }
@@ -75,6 +78,7 @@ void atualizarLeds(uint8_t condicao) {
 
 void ajustaTemp(int t)
 {
+    Serial.println(t);
     tempAjuste = t;
     display.setValue(tempAjuste / 10);
 }
@@ -85,6 +89,7 @@ void loop() {
     if (millis() - ultimaLeitura >= 1000) {
         ultimaLeitura = millis();
         float celsius = ntc.getCelsius();
+        Serial.println(celsius);
         atualizarLeds(verificarCondicao(celsius));
     }
 }
